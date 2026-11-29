@@ -3,8 +3,21 @@ import json
 
 import pytest
 
-from agentlab import Agent, Budget, ScriptedLLM, reply, tool
-from agentlab import cost, evals, guards, memory, planning, retrieval, voice, workflows
+from agentlab import (
+    Agent,
+    Budget,
+    ScriptedLLM,
+    cost,
+    evals,
+    guards,
+    memory,
+    planning,
+    reply,
+    retrieval,
+    tool,
+    voice,
+    workflows,
+)
 from agentlab.llm import CassetteLLM, last_user_text
 from agentlab.mcp_min import InProcessClient, MiniServer, _demo_registry
 from agentlab.tools import validate

@@ -7,9 +7,10 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 
 @dataclass
@@ -25,7 +26,7 @@ class Plan:
     steps: list[Step]
 
     @classmethod
-    def from_json(cls, items: list[dict]) -> "Plan":
+    def from_json(cls, items: list[dict]) -> Plan:
         steps = []
         for d in items:
             deps = list(d.get("deps") or [])

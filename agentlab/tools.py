@@ -22,8 +22,9 @@ import json
 import re
 import time
 import typing
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Literal, get_args, get_origin
+from typing import Any, Literal, get_args, get_origin
 
 _PY2JSON = {str: "string", int: "integer", float: "number", bool: "boolean", dict: "object", list: "array"}
 
@@ -35,10 +36,10 @@ def _json_type(tp: Any) -> dict:
     if origin is Literal:
         vals = list(get_args(tp))
         return {"type": _PY2JSON[type(vals[0])], "enum": vals}
-    if origin in (list, typing.List):
+    if origin in (list, list):
         (item,) = get_args(tp) or (str,)
         return {"type": "array", "items": _json_type(item)}
-    if origin in (dict, typing.Dict):
+    if origin in (dict, dict):
         return {"type": "object"}
     if origin in (typing.Union, getattr(__import__("types"), "UnionType", object)):
         args = [a for a in get_args(tp) if a is not type(None)]
@@ -168,7 +169,7 @@ class ToolRegistry:
     max_output_chars: int = 6000
 
     @classmethod
-    def of(cls, *tools: Tool | Callable, **kw) -> "ToolRegistry":
+    def of(cls, *tools: Tool | Callable, **kw) -> ToolRegistry:
         reg = cls(**kw)
         for t in tools:
             reg.add(t)

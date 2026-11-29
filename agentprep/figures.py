@@ -7,7 +7,7 @@ exercises and projects use), so the figures never disagree with the framework.
 from __future__ import annotations
 
 import math
-from typing import Callable
+from collections.abc import Callable
 
 import numpy as np
 import plotly.graph_objects as go

@@ -40,7 +40,7 @@ def check_citation(paper_id: str) -> str:
 
 
 def main() -> None:
-    from mcp.server.fastmcp import FastMCP     # official Python SDK
+    from mcp.server.fastmcp import FastMCP  # official Python SDK
     server = FastMCP("research-crew")
     for fn in (search_papers, get_card, check_citation):
         server.tool()(fn)

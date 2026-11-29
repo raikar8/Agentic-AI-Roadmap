@@ -5,7 +5,7 @@ import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from .schemas import Check, Idea, PaperCard, Paper, RunRecord
+from .schemas import Check, Idea, Paper, PaperCard, RunRecord
 
 OWNERS = {"papers": "surveyor", "survey": "surveyor", "cards": "explainer", "runs": "reproducer",
           "checks": "validator", "ideas": "novelty", "draft": "writer"}
@@ -36,7 +36,7 @@ class ResearchState:
         Path(path).write_text(json.dumps(d, indent=1), encoding="utf-8")
 
     @classmethod
-    def load(cls, path: str | Path) -> "ResearchState":
+    def load(cls, path: str | Path) -> ResearchState:
         d = json.loads(Path(path).read_text(encoding="utf-8"))
         st = cls(d["question"])
         st.papers = {k: Paper(**v) for k, v in d["papers"].items()}

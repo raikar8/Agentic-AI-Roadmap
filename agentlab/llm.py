@@ -18,9 +18,10 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Protocol
+from typing import Any, Protocol
 
 DEFAULT_MODEL = os.environ.get("AGENTLAB_MODEL", "claude-sonnet-5-5")
 
@@ -39,7 +40,7 @@ class Usage:
     cache_read_tokens: int = 0
     cache_write_tokens: int = 0
 
-    def __add__(self, o: "Usage") -> "Usage":
+    def __add__(self, o: Usage) -> Usage:
         return Usage(self.input_tokens + o.input_tokens, self.output_tokens + o.output_tokens,
                      self.cache_read_tokens + o.cache_read_tokens, self.cache_write_tokens + o.cache_write_tokens)
 
@@ -155,7 +156,7 @@ class OllamaLLM(AnthropicLLM):
                          client=client, **defaults)
 
 
-def online_llm(**kw) -> "LLM":
+def online_llm(**kw) -> LLM:
     """The live backend chosen by AGENTLAB_BACKEND: 'ollama' → OllamaLLM, anything else → Claude."""
     if os.environ.get("AGENTLAB_BACKEND", "").lower() == "ollama":
         return OllamaLLM(**{k: v for k, v in kw.items() if k != "effort"})

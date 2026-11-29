@@ -44,7 +44,7 @@ class PaperCard:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, d: dict) -> "PaperCard":
+    def from_dict(cls, d: dict) -> PaperCard:
         d = dict(d)
         d["reported"] = [ReportedNumber(**r) for r in d.get("reported", [])]
         return cls(**d)

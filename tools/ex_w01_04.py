@@ -1,5 +1,6 @@
 from exgen import write
 
+
 def M(title, week, day, level, time, tags, core="no"):
     return {"title": title, "week": week, "day": day, "level": level, "time": time, "tags": tags, "core": core}
 

@@ -15,9 +15,9 @@ dollar budgets, wall-clock), guards (approval gates, taint rules), hooks (loggin
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from typing import Callable
 
 from .llm import LLM, LLMResponse, Usage, user
 from .tools import Tool, ToolRegistry, ToolResult

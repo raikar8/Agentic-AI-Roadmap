@@ -48,6 +48,7 @@ def test_theory_section_renders(week, day):
 
 def test_all_viz_keys_exist():
     import re
+
     from agentprep import content, figures
     used = set()
     for w in content.weeks().values():

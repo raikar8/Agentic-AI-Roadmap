@@ -5,8 +5,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
-from agentlab import Agent, ScriptedLLM, reply, tool
-from agentlab import guards
+from agentlab import Agent, ScriptedLLM, guards, reply, tool
 
 from .schemas import Contact, Draft, Evidence, Job
 

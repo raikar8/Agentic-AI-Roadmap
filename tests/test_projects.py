@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_research_crew_offline_e2e(tmp_path):
     import subprocess
     import sys
+
     from projects.research_crew.state import ResearchState
     ck = tmp_path / "state.json"
     r = subprocess.run([sys.executable, "-m", "projects.research_crew.run", "--offline", "--fresh", "--approve",
@@ -90,7 +91,7 @@ def test_career_contacts_have_sources():
 
 
 def test_voice_coach_runs_and_scores():
-    from projects.voice_coach.coach import Coach, QA, score
+    from projects.voice_coach.coach import QA, Coach, score
     plan = [QA("What is an agent?", "An agent is an LLM that calls tools in a loop and decides its own next step."),
             QA("Define pass^k.", "The probability that all k independent trials succeed; measures reliability.")]
     c = Coach(plan)
@@ -105,7 +106,7 @@ def test_voice_coach_runs_and_scores():
 
 
 def test_voice_coach_barge_in_history_repair():
-    from projects.voice_coach.coach import Coach, QA
+    from projects.voice_coach.coach import QA, Coach
     c = Coach([QA("Explain endpointing in voice agents and the trade-off of the silence timeout.", "x")])
     c.turn("")
     spoken = c.voice.history[-1]["content"][0]["text"]

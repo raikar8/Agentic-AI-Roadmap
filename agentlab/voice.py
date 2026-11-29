@@ -21,8 +21,8 @@ streaming TTS); the concepts and the numbers you reason about are the same.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
-from typing import Iterable, Iterator
 
 from .agent import Agent
 

@@ -7,7 +7,7 @@ time: 25
 tags: voice, tools, latency
 core: no
 
-Implement `plan_turn(tools_called, expected_ms, threshold_ms=700, side_effect=set())`:
+Implement `plan_turn(tools_called, expected_ms, threshold_ms=700, side_effect=frozenset())`:
 `tools_called` is the list of tool names the model wants to call this turn and `expected_ms` maps tool → typical
 latency (unknown tools assume 1500 ms). Calls run in parallel, so the wait is the **max** of their latencies.
 
@@ -22,7 +22,7 @@ same phrase twice in a row (`options[turn_index % len(options)]`).
 
 
 
-def plan_turn(tools_called, expected_ms, threshold_ms=700, side_effect=set()):
+def plan_turn(tools_called, expected_ms, threshold_ms=700, side_effect=frozenset()):
     wait = max((expected_ms.get(t, 1500) for t in tools_called), default=0)
     return {"filler": bool(tools_called) and wait >= threshold_ms, "wait_ms": int(wait),
             "confirm": [t for t in tools_called if t in side_effect]}
