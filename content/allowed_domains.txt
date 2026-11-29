@@ -1,0 +1,38 @@
+# Domains reviewed as acceptable sources for links in the curriculum (content/, READMEs).
+# Rule (enforced by tests/test_quality.py): a new domain needs a human decision — add it here in the same PR,
+# with a comment if it is not obviously a primary source (paper venue, standard body, official docs, engineering blog).
+a2a-protocol.org
+arxiv.org
+axios.com                      # news (secondary): used for one dated event
+blog.langchain.com
+blog.modelcontextprotocol.io
+code.claude.com
+cognition.ai
+daniellin94144.github.io       # Full-Duplex-Bench authors' project page
+devblogs.microsoft.com
+developers.ashbyhq.com
+developers.greenhouse.io
+developers.llamaindex.ai
+docs.crewai.com
+docs.langchain.com
+docs.livekit.io
+docs.ollama.com
+doi.org
+genai.owasp.org
+github.com
+huggingface.co
+inspect.aisi.org.uk
+langfuse.com
+modelcontextprotocol.io
+openai.github.io
+opensource.googleblog.com
+platform.claude.com
+pydantic.dev
+research.trychroma.com
+sierra.ai
+simonwillison.net
+visualstudiomagazine.com       # news (secondary): used for one release date
+www.anthropic.com
+www.langchain.com
+www.linuxfoundation.org
+www.sae.org
