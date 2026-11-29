@@ -63,7 +63,20 @@ python -m agentlab.examples.hello                 # one call: reply, tokens, cos
 python -m agentlab.examples.tool_loop             # a two-tool agent and its trace
 ```
 
-Without a key, everything runs offline with scripted models. Prices used for cost estimates live in
+**Local models with Ollama (free, private, slower and less reliable at tool use).** Ollama v0.14+ serves an
+Anthropic-compatible Messages API ([docs](https://docs.ollama.com/api/anthropic-compatibility)), so `agentlab`
+talks to it through `OllamaLLM` with the same message and tool shapes as Claude:
+
+```powershell
+ollama pull qwen3                                  # any model with tool support
+$env:AGENTLAB_BACKEND = "ollama"; $env:AGENTLAB_MODEL = "qwen3"
+python -m agentlab.examples.tool_loop              # labs, examples and the projects' live flags now use Ollama
+```
+
+Not available through Ollama: prompt caching, `tool_choice` and Claude's effort setting, so those lessons still need
+Claude. Compare both backends with `python -m projects.research_crew.evals.run_evals --claude --trials 3`.
+
+Without a key or a backend, everything runs offline with scripted models. Prices used for cost estimates live in
 `agentlab/cost.py`; they were taken from the Claude models overview on 29 Nov 2026, so re-check them before quoting.
 
 **Claude Code on Windows:** `irm https://claude.ai/install.ps1 | iex`, then run `claude` in this folder (module 6

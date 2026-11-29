@@ -14,6 +14,7 @@ PRICES: dict[str, dict[str, float]] = {
     "claude-haiku-5-5": {"in": 0.10, "out": 0.50, "cache_read": 0.10, "cache_write": 1.25},
 }
 DEFAULT = "claude-sonnet-5-5"
+LOCAL = {"in": 0.0, "out": 0.0, "cache_read": 0.0, "cache_write": 0.0}
 BATCH_DISCOUNT = 0.5   # Message Batches API: 50% off
 
 
@@ -22,6 +23,8 @@ def price(model: str, prices: dict | None = None) -> dict[str, float]:
     for k, v in table.items():
         if model and model.startswith(k):
             return v
+    if model and not model.startswith("claude") and prices is None:
+        return LOCAL                      # e.g. an Ollama model on your own machine: no per-token bill
     return table.get(DEFAULT, next(iter(table.values())))
 
 

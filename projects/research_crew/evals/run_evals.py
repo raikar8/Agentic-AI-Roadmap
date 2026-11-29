@@ -72,8 +72,8 @@ def main():
     a = ap.parse_args()
     llm = None
     if a.claude:
-        from agentlab.llm import AnthropicLLM
-        llm = AnthropicLLM(effort="low")
+        from agentlab.llm import online_llm
+        llm = online_llm(effort="low")
     rows = run_suite(surveyor_system(llm), SURVEY, grade_recall, a.trials)
     scores = [r["score"] for r in rows]
     _, lo, hi = bootstrap_ci(scores)

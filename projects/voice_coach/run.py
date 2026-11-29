@@ -20,8 +20,8 @@ def main():
     a = ap.parse_args()
     llm = None
     if a.claude:
-        from agentlab.llm import AnthropicLLM
-        llm = AnthropicLLM(effort="low")
+        from agentlab.llm import online_llm
+        llm = online_llm(effort="low")
     coach = Coach(sample_plan(a.n, a.seed), llm)
     scripted = [p.strip() for p in Path(a.answers).read_text(encoding="utf-8").split("\n\n")] if a.answers else None
     print("Interviewer:", coach.turn(""))

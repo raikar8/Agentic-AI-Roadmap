@@ -247,3 +247,47 @@ def test_voice_agent_repairs_history_on_barge_in():
     assert va.history[-1]["content"][0]["text"] == t.spoken
     assert "speaking out loud" in llm.calls[0]["system"]
     assert last_user_text(va.history[:1]) == "when is my flight?"
+
+
+def test_ollama_backend_sends_compatible_params(monkeypatch):
+    """OllamaLLM speaks the same Messages API but drops Claude-only fields (effort, cache_control)."""
+    from types import SimpleNamespace
+
+    from agentlab import Agent, tool
+    from agentlab.cost import usage_cost
+    from agentlab.llm import OllamaLLM, online_llm
+
+    sent = []
+
+    class FakeMessages:
+        def create(self, **p):
+            sent.append(p)
+            if len(sent) == 1:
+                blk = SimpleNamespace(model_dump=lambda **k: {"type": "tool_use", "id": "t1", "name": "add",
+                                                              "input": {"a": 1, "b": 2}})
+                return SimpleNamespace(content=[blk], stop_reason="tool_use", model="qwen3",
+                                       usage=SimpleNamespace(input_tokens=50, output_tokens=10))
+            blk = SimpleNamespace(model_dump=lambda **k: {"type": "text", "text": "3"})
+            return SimpleNamespace(content=[blk], stop_reason="end_turn", model="qwen3",
+                                   usage=SimpleNamespace(input_tokens=70, output_tokens=2))
+
+    @tool
+    def add(a: float, b: float) -> float:
+        """Add.
+
+        Args:
+            a: First.
+            b: Second.
+        """
+        return a + b
+
+    llm = OllamaLLM("qwen3", client=SimpleNamespace(messages=FakeMessages()), effort="high")
+    res = Agent(llm, [add], system="Use tools.").run("1+2?")
+    assert res.text == "3" and res.trace.tool_sequence() == ["add"]
+    assert all("output_config" not in p for p in sent)
+    assert isinstance(sent[0]["system"], str)            # no cache_control blocks
+    assert usage_cost(res.usage, "qwen3") == 0.0           # local model: no per-token bill
+    monkeypatch.setenv("AGENTLAB_BACKEND", "ollama")
+    import agentlab.llm as L
+    monkeypatch.setattr(L, "OllamaLLM", lambda **kw: ("ollama", kw))
+    assert L.online_llm(effort="low") == ("ollama", {})

@@ -18,8 +18,8 @@ def main():
         cp.unlink()
     llm = None
     if not a.offline:
-        from agentlab import AnthropicLLM
-        llm = AnthropicLLM()
+        from agentlab import online_llm
+        llm = online_llm()
     st = crew.run(a.question, cp, llm=llm, approve=(lambda s: True) if a.approve else None)
     print("done stages:", st.done)
     print(f"{len(st.papers)} papers · {len(st.runs)} runs · " +

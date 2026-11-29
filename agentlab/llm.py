@@ -133,6 +133,37 @@ class AnthropicLLM:
         return LLMResponse(content, r.stop_reason or "end_turn", usage, r.model)
 
 
+class OllamaLLM(AnthropicLLM):
+    """A local open model served by Ollama (v0.14+), through Ollama's Anthropic-compatible Messages API.
+
+    Same message and tool_use/tool_result shapes as Claude, so Agent, tools, guards and traces work unchanged.
+    Ollama supports a *subset* of the API (https://docs.ollama.com/api/anthropic-compatibility): no prompt caching,
+    no tool_choice, and Claude-only settings such as effort are not sent. Small local models call tools less
+    reliably than Claude — measure it with the week-8 harness instead of assuming.
+
+        ollama pull qwen3            # any model with tool support; check `ollama list`
+        $env:AGENTLAB_BACKEND = "ollama"; $env:AGENTLAB_MODEL = "qwen3"
+    """
+
+    def __init__(self, model: str | None = None, base_url: str | None = None, client: Any = None, **defaults: Any):
+        if client is None:
+            import anthropic
+            client = anthropic.Anthropic(base_url=base_url or os.environ.get("OLLAMA_HOST", "http://localhost:11434"),
+                                         api_key="ollama")   # required by the SDK, ignored by Ollama
+        defaults.pop("effort", None)
+        super().__init__(model or os.environ.get("AGENTLAB_MODEL", "qwen3"), effort=None, cache_system=False,
+                         client=client, **defaults)
+
+
+def online_llm(**kw) -> "LLM":
+    """The live backend chosen by AGENTLAB_BACKEND: 'ollama' → OllamaLLM, anything else → Claude."""
+    if os.environ.get("AGENTLAB_BACKEND", "").lower() == "ollama":
+        return OllamaLLM(**{k: v for k, v in kw.items() if k != "effort"})
+    if os.environ.get("AGENTLAB_MODEL"):
+        kw.setdefault("model", os.environ["AGENTLAB_MODEL"])
+    return AnthropicLLM(**kw)
+
+
 # ---------------------------------------------------------------- offline backends
 Policy = Callable[[list[dict], str, list[dict] | None], LLMResponse]
 
@@ -217,10 +248,12 @@ class CassetteLLM:
 
 
 def default_llm(offline_policy: Policy | None = None, **kw) -> LLM:
-    """Claude if an API key is configured, otherwise a ScriptedLLM with the given policy (labs use this)."""
-    if os.environ.get("ANTHROPIC_API_KEY") and os.environ.get("AGENTLAB_OFFLINE") != "1":
+    """Ollama if AGENTLAB_BACKEND=ollama, else Claude if an API key is configured, otherwise a ScriptedLLM with
+    the given policy (labs use this)."""
+    live = os.environ.get("AGENTLAB_BACKEND", "").lower() == "ollama" or os.environ.get("ANTHROPIC_API_KEY")
+    if live and os.environ.get("AGENTLAB_OFFLINE") != "1":
         try:
-            return AnthropicLLM(**kw)
+            return online_llm(**kw)
         except ImportError:
             pass
     return ScriptedLLM(policy=offline_policy or (lambda m, s, t: reply("(offline) " + last_user_text(m)[:200])))
