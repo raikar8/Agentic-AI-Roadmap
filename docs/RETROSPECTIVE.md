@@ -93,5 +93,7 @@
 **Not done in v2, and why:**
 * **Extracting the shared engine** used by ML-Lab, Speech Lab and Agent Lab. It is the right next step, but it
   touches three repositories, so it needs its own spec and should wait until you have used the apps for a while.
-* **The link check** can't run inside Claude's sandbox, which has no general web access. It runs in GitHub Actions.
-* **The Windows CI job** is written but has not run yet. It runs on the first push.
+* **The link check** can't run inside Claude's sandbox, which has no general web access. It runs in GitHub Actions,
+  and GitHub only lists a scheduled or manual workflow once it is on the default branch, so it starts after `v2` is
+  merged.
+* **CI** has run on the first push of `v2`: it passed on `windows-latest` (1 min 52 s) and `ubuntu-latest`.
