@@ -3,7 +3,7 @@ import streamlit as st
 
 from agentlab.llm import estimate_tokens, text_block, tool_use_block
 from agentlab.memory import clear_old_tool_results, make_compactor
-from agentprep.ui import lab_intro, sources
+from studylab.ui import lab_intro, sources
 
 lab_intro(5, "Context window & compaction",
           "A synthetic 40-step research run: every step the agent calls a tool and gets a long result back. "

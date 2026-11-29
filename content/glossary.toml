@@ -1,0 +1,536 @@
+# [[term]] entries: name, definition, week where it is taught.
+
+[[term]]
+name = "Agent"
+definition = "A system where the LLM decides its own process and tool use in a loop until the task is done."
+week = 1
+
+[[term]]
+name = "Workflow"
+definition = "LLM calls and tools orchestrated through code paths you wrote (the model doesn't pick the path)."
+week = 1
+
+[[term]]
+name = "Agentic system"
+definition = "Umbrella term for workflows and agents."
+week = 1
+
+[[term]]
+name = "Autonomy level"
+definition = "How much the human still does: operator, collaborator, consultant, approver, observer (L1–L5)."
+week = 1
+
+[[term]]
+name = "Vibe coding"
+definition = "Building software by prompting and accepting changes without reading the code."
+week = 1
+
+[[term]]
+name = "Token"
+definition = "Sub-word unit the model reads and writes; billing and context limits are counted in tokens."
+week = 1
+
+[[term]]
+name = "Context window"
+definition = "Everything the model sees in one call: system prompt, tools, history, tool results."
+week = 1
+
+[[term]]
+name = "Temperature"
+definition = "Sampling parameter that sharpens (low) or flattens (high) the next-token distribution."
+week = 1
+
+[[term]]
+name = "TTFT"
+definition = "Time to first token: network + queueing + prompt processing before output starts."
+week = 1
+
+[[term]]
+name = "Messages API"
+definition = "Claude's API: a list of user/assistant messages made of content blocks."
+week = 1
+
+[[term]]
+name = "Stop reason"
+definition = "Why a response ended: end_turn, tool_use, max_tokens, pause_turn, refusal."
+week = 1
+
+[[term]]
+name = "Effort"
+definition = "Claude setting (low…max) trading tokens and latency for depth of reasoning."
+week = 1
+
+[[term]]
+name = "Adaptive thinking"
+definition = "The model decides how much to think before answering; thinking tokens bill as output."
+week = 1
+
+[[term]]
+name = "System prompt"
+definition = "Instructions that frame every turn: role, rules, tone, output format."
+week = 1
+
+[[term]]
+name = "Structured output"
+definition = "Model output constrained to a schema (JSON), validated and repaired by code."
+week = 1
+
+[[term]]
+name = "Tool use / function calling"
+definition = "The model emits a tool_use block with arguments; your code runs it and returns a tool_result."
+week = 2
+
+[[term]]
+name = "tool_use_id"
+definition = "Identifier linking each tool_result to the tool_use block that requested it."
+week = 2
+
+[[term]]
+name = "JSON Schema"
+definition = "The format used to describe a tool's input parameters to the model."
+week = 2
+
+[[term]]
+name = "Agent loop"
+definition = "Call model → run requested tools → append results → repeat until the model stops."
+week = 2
+
+[[term]]
+name = "ReAct"
+definition = "Interleaving reasoning traces and actions (tool calls) with observations."
+week = 2
+
+[[term]]
+name = "CodeAct"
+definition = "Agents that act by writing and executing code instead of JSON tool calls."
+week = 2
+
+[[term]]
+name = "Sandbox"
+definition = "An isolated environment where agent-written code runs with limited files, network and time."
+week = 2
+
+[[term]]
+name = "Agent-computer interface (ACI)"
+definition = "The design of tools and their outputs for an agent, as a UI is for humans (SWE-agent)."
+week = 2
+
+[[term]]
+name = "Chain-of-thought"
+definition = "Prompting or training the model to reason step by step before answering."
+week = 3
+
+[[term]]
+name = "Self-consistency"
+definition = "Sample several reasoning paths and take a majority vote on the answer."
+week = 3
+
+[[term]]
+name = "Plan-and-execute"
+definition = "The model writes a plan as data first; code executes it, possibly in parallel."
+week = 3
+
+[[term]]
+name = "ReWOO / LLMCompiler"
+definition = "Planning tool calls as a DAG up front so independent calls run in parallel."
+week = 3
+
+[[term]]
+name = "Reflexion"
+definition = "An agent writes verbal feedback on its failures and retries with that memory."
+week = 3
+
+[[term]]
+name = "Prompt chaining"
+definition = "Workflow pattern: a fixed sequence of LLM calls, each consuming the previous output."
+week = 3
+
+[[term]]
+name = "Routing"
+definition = "Workflow pattern: classify the input, then dispatch to a specialised handler."
+week = 3
+
+[[term]]
+name = "Evaluator-optimizer"
+definition = "Workflow pattern: one call generates, another critiques, repeat until good enough."
+week = 3
+
+[[term]]
+name = "Orchestrator-workers"
+definition = "A lead model splits a task at run time and delegates sub-tasks to workers."
+week = 3
+
+[[term]]
+name = "RAG"
+definition = "Retrieval-augmented generation: fetch relevant documents and put them in the prompt."
+week = 4
+
+[[term]]
+name = "Embedding"
+definition = "A vector representation of text; similar meanings map to nearby vectors."
+week = 4
+
+[[term]]
+name = "BM25"
+definition = "Classic lexical ranking function based on term frequency, IDF and length normalisation."
+week = 4
+
+[[term]]
+name = "HNSW"
+definition = "Graph-based approximate nearest-neighbour index used by most vector databases."
+week = 4
+
+[[term]]
+name = "Hybrid search"
+definition = "Combining lexical (BM25) and dense (embedding) retrieval."
+week = 4
+
+[[term]]
+name = "Reciprocal rank fusion (RRF)"
+definition = "Fusing rankings by summing 1/(k + rank) across retrievers."
+week = 4
+
+[[term]]
+name = "Re-ranker"
+definition = "A slower, more accurate model that re-scores the top retrieved candidates."
+week = 4
+
+[[term]]
+name = "Chunking"
+definition = "Splitting documents into retrievable pieces (fixed size, by headings, semantic)."
+week = 4
+
+[[term]]
+name = "recall@k"
+definition = "Share of relevant documents found in the top k results."
+week = 4
+
+[[term]]
+name = "MRR"
+definition = "Mean reciprocal rank of the first relevant result."
+week = 4
+
+[[term]]
+name = "nDCG"
+definition = "Graded relevance metric that discounts results lower in the ranking."
+week = 4
+
+[[term]]
+name = "HyDE"
+definition = "Retrieve with an LLM-written hypothetical answer instead of the raw query."
+week = 4
+
+[[term]]
+name = "GraphRAG"
+definition = "Building a knowledge graph and community summaries for global questions over a corpus."
+week = 4
+
+[[term]]
+name = "Context engineering"
+definition = "Curating the smallest high-signal set of tokens for each model call."
+week = 5
+
+[[term]]
+name = "Lost in the middle"
+definition = "Models use information at the start and end of long contexts better than the middle."
+week = 5
+
+[[term]]
+name = "Context rot"
+definition = "Performance degrading as input length grows, even within the window."
+week = 5
+
+[[term]]
+name = "Compaction"
+definition = "Replacing old turns with a summary when the history gets too long."
+week = 5
+
+[[term]]
+name = "Tool-result clearing"
+definition = "Replacing old tool outputs with placeholders; the cheapest compaction."
+week = 5
+
+[[term]]
+name = "Prompt caching"
+definition = "Reusing a processed prompt prefix across calls; cache reads bill at a fraction of input."
+week = 5
+
+[[term]]
+name = "Episodic memory"
+definition = "Stored past events retrieved by relevance, recency and importance."
+week = 5
+
+[[term]]
+name = "Agent Skills"
+definition = "Folders of instructions and scripts loaded on demand (progressive disclosure)."
+week = 5
+
+[[term]]
+name = "Progressive disclosure"
+definition = "Show the model a short index first; load details only when needed."
+week = 5
+
+[[term]]
+name = "Multi-agent system"
+definition = "Several LLM agents with separate contexts cooperating on a task."
+week = 6
+
+[[term]]
+name = "Blackboard"
+definition = "Shared state that agents read and write, with clear ownership of fields."
+week = 6
+
+[[term]]
+name = "Handoff"
+definition = "Transferring control of a conversation from one agent to another."
+week = 6
+
+[[term]]
+name = "MAST"
+definition = "A taxonomy of multi-agent failures: specification, inter-agent misalignment, verification."
+week = 6
+
+[[term]]
+name = "Checkpoint / resume"
+definition = "Persisting state after each stage so a run can continue after a crash or pause."
+week = 6
+
+[[term]]
+name = "MCP"
+definition = "Model Context Protocol: JSON-RPC standard connecting hosts to servers offering tools, resources, prompts."
+week = 7
+
+[[term]]
+name = "JSON-RPC 2.0"
+definition = "Request/response message format with id, method, params, result or error."
+week = 7
+
+[[term]]
+name = "MCP server / client / host"
+definition = "Server exposes capabilities; client speaks the protocol; host is the app running the model."
+week = 7
+
+[[term]]
+name = "A2A"
+definition = "Agent2Agent protocol: agents discover each other via agent cards and exchange tasks."
+week = 7
+
+[[term]]
+name = "Agent card"
+definition = "A2A's machine-readable description of an agent's skills and endpoint."
+week = 7
+
+[[term]]
+name = "Durable execution"
+definition = "Running workflows so they survive crashes and long pauses (checkpointed state)."
+week = 7
+
+[[term]]
+name = "Claude Agent SDK"
+definition = "Claude Code's harness (loop, tools, hooks, permissions, MCP) as a library."
+week = 7
+
+[[term]]
+name = "LangGraph"
+definition = "State-graph framework with checkpoints and human-in-the-loop interrupts."
+week = 7
+
+[[term]]
+name = "pass@k"
+definition = "Probability that at least one of k attempts succeeds (capability)."
+week = 8
+
+[[term]]
+name = "pass^k"
+definition = "Probability that all k attempts succeed (reliability)."
+week = 8
+
+[[term]]
+name = "Outcome vs trajectory grading"
+definition = "Grade the final state, or the path (tool calls, policy) taken to reach it."
+week = 8
+
+[[term]]
+name = "LLM-as-judge"
+definition = "Using a model to grade outputs; must be calibrated against human labels."
+week = 8
+
+[[term]]
+name = "Cohen's kappa"
+definition = "Agreement between two raters corrected for chance agreement."
+week = 8
+
+[[term]]
+name = "Position bias"
+definition = "A judge preferring the first (or second) option regardless of quality."
+week = 8
+
+[[term]]
+name = "Bootstrap CI"
+definition = "Confidence interval from resampling the eval cases with replacement."
+week = 8
+
+[[term]]
+name = "Pareto front"
+definition = "Configurations not beaten on both cost and accuracy by any other."
+week = 8
+
+[[term]]
+name = "SWE-bench / GAIA / τ-bench"
+definition = "Agent benchmarks: GitHub issue fixing; assistant tasks with tools; tool-agent-user dialogues."
+week = 8
+
+[[term]]
+name = "Prompt injection"
+definition = "Instructions hidden in data (web pages, emails, files) that hijack the agent."
+week = 9
+
+[[term]]
+name = "Indirect prompt injection"
+definition = "Injection arriving through content the agent retrieves, not from the user."
+week = 9
+
+[[term]]
+name = "Lethal trifecta"
+definition = "Private data + untrusted content + external communication in one agent = exfiltration risk."
+week = 9
+
+[[term]]
+name = "Spotlighting"
+definition = "Marking untrusted text clearly as data in the prompt; reduces but doesn't remove risk."
+week = 9
+
+[[term]]
+name = "Taint tracking"
+definition = "Flagging a run once untrusted content is read and restricting later actions."
+week = 9
+
+[[term]]
+name = "CaMeL"
+definition = "A design where untrusted data can never influence which tools are called."
+week = 9
+
+[[term]]
+name = "Guardrail / guard"
+definition = "A deterministic policy check in code before a tool runs."
+week = 9
+
+[[term]]
+name = "Idempotency key"
+definition = "A unique key so retried side effects (payments, emails) happen only once."
+week = 9
+
+[[term]]
+name = "OpenTelemetry GenAI"
+definition = "Standard span attributes for tracing LLM and agent calls."
+week = 9
+
+[[term]]
+name = "Fabrication check"
+definition = "Verifying every claim, number and tool in generated text against cited evidence."
+week = 9
+
+[[term]]
+name = "Voice agent"
+definition = "An agent you talk to: speech in, speech out, usually with tools."
+week = 10
+
+[[term]]
+name = "Cascaded pipeline"
+definition = "STT → LLM → TTS as separate streaming components."
+week = 10
+
+[[term]]
+name = "Speech-to-speech model"
+definition = "One model that takes audio in and produces audio out."
+week = 10
+
+[[term]]
+name = "Full-duplex"
+definition = "Listening and speaking at the same time, like humans (e.g. Moshi)."
+week = 10
+
+[[term]]
+name = "Voice-to-voice latency"
+definition = "Time from the end of the user's speech to the first reply audio they hear."
+week = 10
+
+[[term]]
+name = "Endpointing"
+definition = "Deciding the user has finished their turn (VAD + silence timeout + turn detection)."
+week = 10
+
+[[term]]
+name = "Hysteresis"
+definition = "Different on/off thresholds so a detector doesn't flicker around one threshold."
+week = 10
+
+[[term]]
+name = "Semantic turn detection"
+definition = "Using the transcript's content to judge whether the user has finished."
+week = 10
+
+[[term]]
+name = "Barge-in"
+definition = "The user interrupting while the agent speaks; the agent must stop and listen."
+week = 10
+
+[[term]]
+name = "History repair"
+definition = "Storing only what was actually spoken before a barge-in, not the full generated reply."
+week = 10
+
+[[term]]
+name = "Sentence chunking"
+definition = "Sending the first complete sentence to TTS while the rest is still being generated."
+week = 10
+
+[[term]]
+name = "Filler phrase"
+definition = "Short speech ('Let me check') played while a tool runs, to avoid dead air."
+week = 11
+
+[[term]]
+name = "Speculative tool call"
+definition = "Starting a tool on a confident partial transcript before the turn ends."
+week = 11
+
+[[term]]
+name = "Read-back confirmation"
+definition = "Repeating critical slots (numbers, names, times) before acting on them."
+week = 11
+
+[[term]]
+name = "Pipecat"
+definition = "Open-source Python framework for real-time voice and multimodal pipelines."
+week = 11
+
+[[term]]
+name = "LiveKit Agents"
+definition = "Open-source agent framework on LiveKit's WebRTC stack, with turn detection and telephony."
+week = 11
+
+[[term]]
+name = "WebRTC"
+definition = "Real-time browser/mobile audio-video transport with jitter buffers and echo cancellation."
+week = 11
+
+[[term]]
+name = "Simulated user"
+definition = "An LLM or script playing the caller to test a voice agent at scale."
+week = 12
+
+[[term]]
+name = "False barge-in"
+definition = "The agent stopping for a cough, backchannel ('mm-hm') or its own echo."
+week = 12
+
+[[term]]
+name = "p95 latency"
+definition = "The 95th-percentile latency: what the slowest 1 in 20 turns feels like."
+week = 12
+
+[[term]]
+name = "τ-Voice / EVA-Bench / VoiceBench"
+definition = "Benchmarks for voice agents and voice assistants."
+week = 12

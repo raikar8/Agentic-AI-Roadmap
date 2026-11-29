@@ -3,7 +3,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from agentlab.evals import bootstrap_ci, cohen_kappa, pareto_front, pass_at_k, pass_hat_k
-from agentprep.ui import lab_intro, sources
+from studylab.ui import lab_intro, sources
 
 lab_intro(8, "Eval statistics lab",
           "Agents are stochastic, so a single run proves little. Four tools: **pass@k vs pass^k** (capability vs "

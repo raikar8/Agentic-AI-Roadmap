@@ -1,0 +1,201 @@
+# Agent Lab — the course contract for the studylab engine (https://github.com/raikar8/studylab).
+
+[course]
+name = "Agent Lab"
+slug = "agentlab"
+weeks = 12
+icon = ":material/smart_toy:"
+description = "12 weeks (three months) in five phases, written for a speech/audio engineer who has never built an agent, and aimed at a **Voice Agents engineer** role. **Foundations** (what an agent is, the LLM inside it, tools and the loop, reasoning and workflow patterns) → **Knowledge** (RAG from scratch, memory and context engineering) → **Many agents and protocols** (multi-agent systems, MCP, A2A, the industry frameworks) → **Reliability** (honest evals, prompt-injection defences, production) → **Voice agents** (latency, turn-taking, tools in real time, deployment, evaluation). Every week adds one piece to a capstone — ResearchCrew, CareerAgent, then a voice mock-interview coach — and one module of the Claude track."
+start_links = ["automation", "projects"]
+day6_project_title = "Capstone build (see the week page)"
+day6_project_minutes = 120
+
+[[phases]]
+number = 1
+name = "Foundations: LLMs, tools and the agent loop"
+blurb = "What an agent is, the model inside it, tool use, the loop, reasoning, planning and the workflow patterns."
+
+[[phases]]
+number = 2
+name = "Knowledge: retrieval, memory and context"
+blurb = "Giving agents the right information: RAG from scratch, memory systems and context engineering."
+
+[[phases]]
+number = 3
+name = "Many agents and the protocols between them"
+blurb = "Multi-agent architectures, MCP, A2A and the industry frameworks — and when not to use them."
+
+[[phases]]
+number = 4
+name = "Reliability: evaluation, safety and production"
+blurb = "Measuring agents honestly, defending them against prompt injection, and running them in production."
+
+[[phases]]
+number = 5
+name = "Voice agents"
+blurb = "The target role: real-time voice agents end to end — latency, turn-taking, tools in real time, deployment and evaluation."
+
+[labs.autonomy]
+title = "Autonomy levels explorer"
+path = "app_pages/labs/autonomy.py"
+blurb = "From autocomplete to vibe coding to fully autonomous agents: place real systems on the ladder."
+
+[labs.agent_loop]
+title = "Agent loop X-ray"
+path = "app_pages/labs/agent_loop.py"
+blurb = "Step through a real tool-using loop message by message, with tokens, cost and the trace."
+
+[labs.workflows]
+title = "Workflow patterns playground"
+path = "app_pages/labs/workflows.py"
+blurb = "Chaining, routing, parallel DAGs and evaluator-optimizer loops: latency and cost side by side."
+
+[labs.retrieval]
+title = "Retrieval lab"
+path = "app_pages/labs/retrieval.py"
+blurb = "BM25 vs dense vs hybrid on a paper corpus, with recall@k, MRR and nDCG you can trust."
+
+[labs.context]
+title = "Context window & compaction"
+path = "app_pages/labs/context.py"
+blurb = "Watch the history grow every step, then clear tool results, summarise, and cache the prefix."
+
+[labs.multiagent]
+title = "Multi-agent cost & latency"
+path = "app_pages/labs/multiagent.py"
+blurb = "Single agent vs orchestrator-workers: tokens, wall-clock and failure risk as you add workers."
+
+[labs.mcp]
+title = "MCP wire inspector"
+path = "app_pages/labs/mcp.py"
+blurb = "Send JSON-RPC to a from-scratch MCP-style server and read every byte that comes back."
+
+[labs.evals]
+title = "Eval statistics lab"
+path = "app_pages/labs/evals.py"
+blurb = "pass@k vs pass^k, bootstrap intervals, judge agreement and the cost–accuracy Pareto front."
+
+[labs.injection]
+title = "Prompt-injection red team"
+path = "app_pages/labs/injection.py"
+blurb = "Attack a toy email agent with indirect injections, then turn on guards and watch them hold."
+
+[labs.voice_latency]
+title = "Voice-agent latency waterfall"
+path = "app_pages/labs/voice_latency.py"
+blurb = "Millisecond timeline of a voice turn with a tool call: streaming, fillers and speculation."
+
+[labs.turn_taking]
+title = "Endpointing & barge-in"
+path = "app_pages/labs/turn_taking.py"
+blurb = "Silence timeouts vs cut-offs, hysteresis, and repairing the history when the user interrupts."
+
+[labs.voice_eval]
+title = "Voice-agent evaluation"
+path = "app_pages/labs/voice_eval.py"
+blurb = "Simulated callers, ASR noise on tool arguments, and pass^k reliability of a voice agent."
+
+[papers]
+week_topics = { W1 = "LLMs & autonomy", W2 = "Tool use & the loop", W3 = "Reasoning & planning", W4 = "Retrieval & RAG", W5 = "Memory & context", W6 = "Multi-agent systems", W7 = "Protocols & frameworks", W8 = "Evaluation", W9 = "Safety & production", W10 = "Voice agents", W11 = "Voice agents", W12 = "Voice-agent evaluation" }
+cross_tags = { "Research agents" = "scientist|research|reproduc|replicat|paperqa|storm|novel", "Benchmarks" = "bench|benchmark|arena|gaia|osworld", "Security" = "injection|security|trifecta|owasp|attack", "Speech & voice" = "speech|voice|duplex|spoken|turn-taking|moshi|whisper", "Anthropic engineering" = "anthropic" }
+
+[mock]
+follow_ups = [
+  "What would change if this ran inside a voice agent with a 1-second latency budget?",
+  "How would you evaluate it — what metric, how many trials, and what can that metric miss?",
+  "What does it cost per run, and which step would you make cheaper first?",
+  "What is the most likely failure mode in production, and how would you detect it in traces?",
+  "Is this an agent or a workflow? Would a simpler design work?",
+  "Where could a prompt injection enter, and what stops it in code (not in the prompt)?",
+  "Which autonomy level is this, and where does the human approve?",
+  "How would you explain it to a product manager in two sentences?",
+  "How did you (or would you) use it in ResearchCrew, CareerAgent or the voice coach?",
+  "What would you do differently with a small on-device model instead of a frontier model?",
+]
+
+[[crash]]
+title = "What an agent is, and the LLM inside it"
+sections = [[1, 1], [1, 2], [1, 3]]
+labs = ["autonomy"]
+
+[[crash]]
+title = "Tools and the agent loop"
+sections = [[2, 1], [2, 2], [2, 3]]
+labs = ["agent_loop"]
+
+[[crash]]
+title = "Workflow patterns, RAG and context"
+sections = [[3, 4], [4, 2], [5, 1], [5, 2]]
+labs = ["workflows", "context"]
+
+[[crash]]
+title = "Multi-agent systems and MCP"
+sections = [[6, 1], [6, 3], [7, 1], [7, 4]]
+labs = ["multiagent", "mcp"]
+
+[[crash]]
+title = "Evals and security"
+sections = [[8, 1], [8, 4], [9, 1], [9, 2]]
+labs = ["evals", "injection"]
+
+[[crash]]
+title = "Voice agents: architecture, latency, turn-taking"
+sections = [[10, 1], [10, 2], [10, 4], [10, 5]]
+labs = ["voice_latency", "turn_taking"]
+
+[[crash]]
+title = "Voice agents: tools in real time, evaluation, system design"
+sections = [[11, 1], [12, 1], [12, 3]]
+labs = ["voice_eval"]
+
+[[tracks]]
+key = "claude"
+title = "Claude, step by step"
+dir = "content/claude"
+prefix = "c"
+task_title = "Claude, step by step: {title}"
+minutes = 45
+icon = ":material/smart_toy:"
+intro = "Twelve modules, one per week (day 6). They take you from your first API call to Claude Code, the Agent SDK, MCP, skills, hooks, plugins and scheduled agents. Each module ends with a checklist. Facts are linked to Anthropic's docs as of 29 Nov 2026; features move fast, so follow the links."
+
+[[pages]]
+key = "automation"
+title = "From vibe coding to autonomous agents"
+icon = ":material/stairs:"
+section = "Deep dives"
+markdown = "content/deep/automation_spectrum.md"
+
+[[pages]]
+key = "toolbox"
+title = "Industry toolbox (Nov 2026)"
+icon = ":material/construction:"
+section = "Deep dives"
+markdown = "content/deep/toolbox.md"
+
+[[pages]]
+key = "design"
+title = "System-design bank"
+icon = ":material/architecture:"
+section = "Deep dives"
+markdown = "content/deep/design_bank.md"
+
+[[pages]]
+key = "projects"
+title = "Capstone projects"
+icon = ":material/build:"
+section = "Build"
+path = "app_pages/projects.py"
+
+[figures]
+module = "agentprep.figures"
+
+[rubric]
+min_words_per_day = 120
+min_words_per_answer = 15
+min_questions_per_week = 6
+require_source_per_day = true
+
+[quality]
+module_prefixes = ["agentlab", "projects"]
+planned_paths = [".claude/skills/paper-card/SKILL.md"]
+path_roots = ["projects", "agentlab", "app_pages", "tools", "exercises", "solutions", "skills", "tests", "scripts", "docs", ".claude", ".github", "content"]

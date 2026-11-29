@@ -3,7 +3,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from agentlab.voice import endpoint, truncate_spoken
-from agentprep.ui import lab_intro, sources
+from studylab.ui import lab_intro, sources
 
 lab_intro(11, "Endpointing & barge-in",
           "**Endpointing** decides when the user has finished. Here a synthetic VAD probability track (speech, a "

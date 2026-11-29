@@ -3,8 +3,8 @@ import json
 import streamlit as st
 
 from agentlab.retrieval import Index, chunk_fixed, mrr, ndcg_at_k, recall_at_k
-from agentprep.content import ROOT
-from agentprep.ui import lab_intro, sources
+from studylab.content import root
+from studylab.ui import lab_intro, sources
 
 lab_intro(4, "Retrieval lab",
           "The ResearchCrew corpus (16 fictional papers) with relevance labels for three questions. Compare "
@@ -17,7 +17,7 @@ lab_intro(4, "Retrieval lab",
            "Set k=3: which mode would you ship for an agent that only reads three papers?",
            "Chunk an abstract at 80 characters and see how a fact splits across chunks."])
 
-corpus = json.loads((ROOT / "projects/research_crew/fixtures/corpus.json").read_text(encoding="utf-8"))
+corpus = json.loads((root() / "projects/research_crew/fixtures/corpus.json").read_text(encoding="utf-8"))
 docs = [{"text": p["title"] + ". " + p["abstract"], "id": p["id"], "title": p["title"]} for p in corpus["papers"]]
 idx = Index(docs)
 rel = corpus["relevance"]

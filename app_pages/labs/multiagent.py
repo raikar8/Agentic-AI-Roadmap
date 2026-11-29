@@ -5,7 +5,7 @@ import streamlit as st
 
 from agentlab.llm import ScriptedLLM, last_user_text, reply
 from agentlab.workflows import as_call, orchestrator_workers
-from agentprep.ui import lab_intro, sources
+from studylab.ui import lab_intro, sources
 
 lab_intro(6, "Multi-agent cost & latency",
           "Anthropic reports its multi-agent research system beat a single agent on broad research tasks, at roughly "

@@ -3,7 +3,7 @@ import streamlit as st
 
 from agentlab.llm import ScriptedLLM, last_user_text, reply
 from agentlab.workflows import as_call, route
-from agentprep.ui import lab_intro, sources
+from studylab.ui import lab_intro, sources
 
 lab_intro(3, "Workflow patterns playground",
           "Anthropic's five workflow patterns — **prompt chaining, routing, parallelisation (sectioning / voting), "

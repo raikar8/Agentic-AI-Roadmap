@@ -2,7 +2,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from agentlab.voice import LatencyModel, TurnOptions, simulate_turn
-from agentprep.ui import lab_intro, sources
+from studylab.ui import lab_intro, sources
 
 lab_intro(10, "Voice-agent latency waterfall",
           "One voice turn on a millisecond timeline, t = 0 at the start of the user's speech. **Voice-to-voice "

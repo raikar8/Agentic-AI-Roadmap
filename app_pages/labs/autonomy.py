@@ -1,7 +1,7 @@
 import streamlit as st
 
 from agentprep.figures import LADDER
-from agentprep.ui import lab_intro, sources
+from studylab.ui import lab_intro, sources
 
 lab_intro(1, "Autonomy levels explorer",
           "Autonomy is defined by **what the human still does**, not by how capable the model is (Feng, McDonald & "

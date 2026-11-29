@@ -19,7 +19,7 @@ Paid Claude API available; also wants to run local models (Ollama). Wants only c
 ## Non-goals
 Production deployment; scraping job sites; auto-sending messages; non-Windows desktop support beyond CI.
 
-## Content rubric (enforced by `tests/test_quality.py`)
+## Content rubric (enforced by `studylab.testing`; thresholds in `course.toml` `[rubric]`)
 | Unit | Rule |
 |---|---|
 | Theory day | ≥ 120 words of prose (code excluded); ≥ 1 linked source; one idea explained, with an example or figure where it helps |

@@ -5,7 +5,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from agentlab.evals import pass_hat_k
-from agentprep.ui import lab_intro, sources
+from studylab.ui import lab_intro, sources
 
 lab_intro(12, "Voice-agent evaluation",
           "Simulated callers book appointments by saying a date, a time and a 6-digit member number. An ASR noise "

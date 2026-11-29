@@ -1,31 +1,8 @@
-"""Content integrity: reading list, exercises, Claude track, glossary, links."""
+"""Agent Lab–specific checks (the generic ones come from studylab.testing)."""
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-
-
-def test_reading_list_covers_every_week():
-    from agentprep import papers, plan
-    secs = {p.section for p in papers.all_papers()}
-    assert {f"W{w}" for w in range(1, plan.TOTAL_WEEKS + 1)} <= secs
-
-
-def test_every_exercise_has_solution_and_test():
-    from agentprep import content
-    exs = [e for w in range(1, 13) for e in content.exercises_for(w)]
-    assert len(exs) >= 30
-    for e in exs:
-        key = e.key if hasattr(e, "key") else e
-        assert (ROOT / "solutions" / f"{key}.py").exists(), key
-        assert (ROOT / "tests" / "exercises" / f"test_{key}.py").exists(), key
-
-
-def test_claude_track_has_twelve_modules():
-    from agentprep import content
-    mods = content.claude_modules()
-    assert sorted(mods) == list(range(1, 13))
-    assert all(m.title and m.body for m in mods.values())
 
 
 def test_claude_track_files_referenced_exist():
@@ -42,14 +19,8 @@ def test_week_project_files_exist():
         assert (ROOT / rel).exists(), rel
 
 
-def test_glossary_weeks_in_range():
-    from agentprep.glossary import TERMS
-    assert len(TERMS) >= 80
-    assert all(1 <= w <= 12 for _, w in TERMS.values())
-
-
-def test_sources_titles_used_in_labs_exist():
-    from agentprep import papers
+def test_lab_sources_are_in_the_reading_list():
+    from studylab import papers
     known = set(papers.by_title())
     for f in (ROOT / "app_pages" / "labs").glob("*.py"):
         m = re.search(r"sources\(\[(.*?)\]\)", f.read_text(encoding="utf-8"), re.S)
@@ -58,7 +29,14 @@ def test_sources_titles_used_in_labs_exist():
                 assert t in known, (f.name, t)
 
 
-def test_no_speech_lab_leftovers():
+def test_no_leftovers_from_other_courses():
     bad = re.compile(r"26 weeks|Android capstone|speechprep|SPEECHLAB_")
     for f in list((ROOT / "app_pages").rglob("*.py")) + list((ROOT / "agentprep").glob("*.py")) + [ROOT / "streamlit_app.py"]:
         assert not bad.search(f.read_text(encoding="utf-8")), f
+
+
+def test_dated_facts_carry_a_date():
+    """Prices and 'current' claims rot. Pages that state them must say when they were checked."""
+    for rel in ["agentlab/cost.py", "content/deep/toolbox.md"]:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert re.search(r"\b20\d\d\b", text) and re.search(r"checked|as of", text, re.I), rel

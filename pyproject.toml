@@ -1,10 +1,10 @@
 [project]
 name = "agent-lab"
-version = "2.0.0"
+version = "3.0.0"
 description = "Agent Lab: a 12-week agentic-AI and voice-agents study app, with a from-scratch agent framework and three capstones"
 requires-python = ">=3.11"
 readme = "README.md"
-dependencies = ["streamlit>=1.50", "numpy>=1.26", "pandas>=2.2", "plotly>=5.24"]
+dependencies = ["studylab-core @ git+https://github.com/raikar8/studylab@fe81083fe4b5f19542390a283ccc8274e90862b6#subdirectory=core"]
 
 [project.optional-dependencies]
 claude = ["anthropic>=0.75"]

@@ -1,7 +1,7 @@
 import streamlit as st
 
 from agentlab import Agent, ScriptedLLM, guards, reply, tool
-from agentprep.ui import lab_intro, sources
+from studylab.ui import lab_intro, sources
 
 lab_intro(9, "Prompt-injection red team",
           "A toy email assistant reads your inbox (untrusted content) and can send email (an outbound channel) — "

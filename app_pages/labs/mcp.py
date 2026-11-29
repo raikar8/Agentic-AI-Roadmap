@@ -3,7 +3,7 @@ import json
 import streamlit as st
 
 from agentlab.mcp_min import InProcessClient, MiniServer, _demo_registry, request
-from agentprep.ui import lab_intro, sources
+from studylab.ui import lab_intro, sources
 
 lab_intro(7, "MCP wire inspector",
           "MCP is JSON-RPC 2.0 between a client (your agent host) and a server (tools, resources, prompts). This "

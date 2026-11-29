@@ -7,36 +7,15 @@ exercises and projects use), so the figures never disagree with the framework.
 from __future__ import annotations
 
 import math
-from collections.abc import Callable
 
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
+from studylab.figures import keys, render, viz  # noqa: F401  (registry lives in studylab)
 
 from agentlab import cost as C
 from agentlab import evals as E
 from agentlab import voice as V
-
-REGISTRY: dict[str, Callable[[], None]] = {}
-
-
-def viz(key: str):
-    def deco(fn):
-        REGISTRY[key] = fn
-        return fn
-    return deco
-
-
-def render(key: str) -> None:
-    fn = REGISTRY.get(key)
-    if fn is None:
-        st.warning(f"Figure '{key}' is missing.")
-        return
-    fn()
-
-
-def keys() -> list[str]:
-    return list(REGISTRY)
 
 
 def _fig(fig: go.Figure, h: int = 320) -> None:

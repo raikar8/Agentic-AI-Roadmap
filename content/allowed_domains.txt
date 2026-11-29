@@ -1,5 +1,5 @@
 # Domains reviewed as acceptable sources for links in the curriculum (content/, READMEs).
-# Rule (enforced by tests/test_quality.py): a new domain needs a human decision — add it here in the same PR,
+# Rule (enforced by studylab.testing via tests/test_studylab.py): a new domain needs a human decision — add it here in the same PR,
 # with a comment if it is not obviously a primary source (paper venue, standard body, official docs, engineering blog).
 a2a-protocol.org
 arxiv.org

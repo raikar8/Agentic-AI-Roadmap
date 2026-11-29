@@ -6,7 +6,7 @@ from agentlab.cost import usage_cost
 from agentlab.examples.tool_loop import add, offline, snr_db
 from agentlab import Agent
 from agentlab.llm import ScriptedLLM, default_llm
-from agentprep.ui import lab_intro
+from studylab.ui import lab_intro
 
 lab_intro(2, "Agent loop X-ray",
           "An agent is a model, tools and a loop. Each call sends the **whole history**; the model replies either "

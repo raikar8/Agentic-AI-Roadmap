@@ -78,7 +78,7 @@ def score(answer: str, qa: QA) -> Score:
 
 
 def question_bank(weeks: list[int] | None = None, tags: list[str] | None = None, core_only: bool = True) -> list[QA]:
-    from agentprep import content
+    from studylab import content
     qs = [q for q in content.all_questions() if (not weeks or q.week in weeks) and (not core_only or q.core)
           and (not tags or set(tags) & set(q.tags))]
     return [QA(q.text, q.answer, q.tags) for q in qs]
