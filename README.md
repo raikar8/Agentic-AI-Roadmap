@@ -32,6 +32,16 @@ deck, a mock interview, an error log and a papers tracker.
     links);
   - *System-design bank*.
 
+## What's new in v3 (branch `studylab`)
+
+Agent Lab now runs on **[studylab](https://github.com/raikar8/studylab)**, the shared engine for ML-Lab, Speech Lab
+and Agent Lab. The planner, the review and mock-interview pages, Insights and the quality tests come from
+`studylab-core` (pinned in `requirements.txt`), and [`course.toml`](course.toml) holds what makes Agent Lab
+different. A fix in studylab now reaches every course. The full list is in [CHANGELOG.md](CHANGELOG.md).
+
+While studylab is a private repository, `pip install -r requirements.txt` needs your GitHub sign-in (Git for
+Windows' credential manager asks once). CI needs a `STUDYLAB_TOKEN` repository secret, or studylab made public.
+
 ## What's new in v2 (branch `v2`)
 
 v2 keeps the curriculum and changes **how the project is engineered**:
