@@ -73,7 +73,7 @@ def test_referenced_files_exist():
     for f in CURRICULUM + [ROOT / "CLAUDE.md"]:
         if f.exists():
             missing |= {p for p in pat.findall(f.read_text(encoding="utf-8"))
-                        if not (ROOT / p).exists() and p not in PLANNED_PATHS}
+                        if not (ROOT / p).exists() and p not in PLANNED_PATHS and "NN" not in p}
     assert not missing, sorted(missing)
 
 

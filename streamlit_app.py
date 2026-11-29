@@ -7,6 +7,7 @@ Run from the repository root:
 """
 import streamlit as st
 
+from agentprep import __version__
 from agentprep.content import ROOT
 from agentprep.plan import LABS
 from agentprep.ui import PAGES
@@ -25,6 +26,7 @@ sections = {
         page("review", "Review (spaced repetition)", ":material/replay:"),
         page("mock", "Self-test & mock interview", ":material/timer:"),
         page("errorlog", "Error log", ":material/bug_report:"),
+        page("insights", "Insights", ":material/insights:"),
     ],
     "Learn": [
         page("theory", "Theory by week", ":material/menu_book:"),
@@ -48,5 +50,6 @@ sections = {
              for key, (title, path, _) in LABS.items() if (ROOT / path).exists()],
     "Setup": [page("settings", "Settings & data", ":material/settings:")],
 }
+st.sidebar.caption(f"Agent Lab v{__version__}")
 pages = {name: [p for p in ps if p is not None] for name, ps in sections.items()}
 st.navigation({k: v for k, v in pages.items() if v}).run()

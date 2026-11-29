@@ -20,6 +20,7 @@ include = ["agentlab*", "agentprep*", "projects*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+norecursedirs = ["exercises"]     # run them explicitly: pytest tests/exercises (your code) or with AGENTLAB_TARGET=solutions
 markers = ["slow: end-to-end runs that start subprocesses"]
 
 [tool.ruff]

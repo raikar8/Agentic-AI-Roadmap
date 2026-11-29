@@ -70,3 +70,24 @@ def test_weeks_complete():
         assert w.project, wk
         assert w.lab in plan.LABS, (wk, w.lab)
         assert {q.day for q in w.questions} == {1, 2, 3, 4, 5}, wk
+
+
+def test_insights_logic():
+    import datetime as dt
+
+    from agentprep import content, insights, plan
+    start = dt.date(2026, 12, 1)
+    today = start + dt.timedelta(days=20)
+    tasks = [t for t in plan.all_tasks() if plan.date_for(start, t.week, t.day) <= start + dt.timedelta(days=9)]
+    data = {"done": {t.tid: (start + dt.timedelta(days=i % 14)).isoformat() for i, t in enumerate(tasks)},
+            "cards": {}, "exercise_status": {"w01_loop_cost": {"ok": True}},
+            "mocks": [{"date": "2026-12-15", "label": "W1", "pct": 0.3,
+                       "scores": [[q.qid, 0] for q in content.all_questions() if q.week <= 3]}]}
+    p = insights.pace(data, start, today)
+    assert p["behind"] > 0 and p["done"] == len(tasks) and p["projected_finish"] is not None
+    weak = insights.weak_topics(data)
+    assert weak and weak[0]["avg"] == 0
+    acts = insights.next_actions(data, start, today)
+    assert any("Weakest topic" in a for a in acts)
+    ex = insights.export(data, start, today)
+    assert ex["exercises_passed"] == ["w01_loop_cost"] and len(ex["weekly"]) == 12

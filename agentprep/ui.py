@@ -14,6 +14,7 @@ PAGES = {
     "review": "app_pages/review.py",
     "mock": "app_pages/mock.py",
     "errorlog": "app_pages/errorlog.py",
+    "insights": "app_pages/insights.py",
     "theory": "app_pages/theory.py",
     "exercises": "app_pages/exercises.py",
     "papers": "app_pages/papers.py",
