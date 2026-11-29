@@ -14,8 +14,14 @@ jobs:
         os: [windows-latest, ubuntu-latest]      # Windows first: it's the target laptop
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    env:
+      STUDYLAB_TOKEN: ${{ secrets.STUDYLAB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+      - name: Access a private studylab repo (only if the STUDYLAB_TOKEN secret is set)
+        if: env.STUDYLAB_TOKEN != ''
+        shell: bash
+        run: git config --global url."https://x-access-token:${STUDYLAB_TOKEN}@github.com/raikar8/studylab".insteadOf "https://github.com/raikar8/studylab"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
