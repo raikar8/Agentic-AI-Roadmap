@@ -1,0 +1,14 @@
+# Core (the app, agentlab, exercises, offline projects)
+streamlit>=1.50
+numpy>=1.26
+pandas>=2.2
+plotly>=5.24
+pytest>=8.0
+anthropic>=0.75          # Claude API (only needed when you go online)
+
+# Optional — install when the week asks for it
+# claude-agent-sdk       # week 7–8: Claude Agent SDK (ports/surveyor_agent_sdk.py)
+# langgraph              # week 7: ports/surveyor_langgraph.py
+# mcp                    # week 7: projects/research_crew/mcp_server.py
+# pipecat-ai             # weeks 10–11: real-time voice pipeline (follow its install guide)
+# livekit-agents         # weeks 10–11: alternative to Pipecat

@@ -1,0 +1,26 @@
+{
+ "note": "FICTIONAL public team-page entries",
+ "people": [
+  {
+   "name": "Dana Example",
+   "role": "Head of Voice AI",
+   "company": "acmevoice",
+   "why": "leads the voice agents team; spoke on turn-taking latency",
+   "source_url": "https://example.org/acmevoice/team"
+  },
+  {
+   "name": "Lee Sample",
+   "role": "Research Lead, Speech Enhancement",
+   "company": "northwind-audio",
+   "why": "author of a hearing-aid enhancement paper",
+   "source_url": "https://example.org/northwind/research"
+  },
+  {
+   "name": "Sam Placeholder",
+   "role": "Engineering Manager, In-Car Voice",
+   "company": "contoso-mobility",
+   "why": "manages the in-car assistant team",
+   "source_url": "https://example.org/contoso/about"
+  }
+ ]
+}

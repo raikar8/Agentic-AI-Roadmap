@@ -1,0 +1,29 @@
+{
+ "ats": "greenhouse",
+ "board": "acmevoice",
+ "note": "FICTIONAL company",
+ "payload": {
+  "jobs": [
+   {
+    "id": 101,
+    "title": "Senior Voice Agent Engineer",
+    "location": {
+     "name": "Remote - EU"
+    },
+    "absolute_url": "https://example.org/acmevoice/101",
+    "updated_at": "2026-11-20",
+    "content": "&lt;p&gt;Build real-time voice agents: streaming ASR, TTS, turn-taking, barge-in and tool calling with LLMs. Requirements: Python, PyTorch, speech enhancement or acoustic echo cancellation (AEC), latency optimisation, evals. Nice to have: MCP, on-device inference, Android.&lt;/p&gt;"
+   },
+   {
+    "id": 102,
+    "title": "Frontend Engineer",
+    "location": {
+     "name": "Berlin"
+    },
+    "absolute_url": "https://example.org/acmevoice/102",
+    "updated_at": "2026-11-18",
+    "content": "React and TypeScript."
+   }
+  ]
+ }
+}

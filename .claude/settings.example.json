@@ -1,0 +1,15 @@
+{
+  "_comment": "Copy to .claude/settings.json to enable. Run Claude Code from the repo root with your venv active so `python` resolves.",
+  "permissions": {
+    "allow": ["Bash(python -m pytest:*)", "Bash(git status)", "Bash(git diff:*)", "Read", "Grep", "Glob"],
+    "deny": ["Read(./.env)", "Read(./.env.*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [{ "type": "command", "command": "python .claude/hooks/protect_files.py" }]
+      }
+    ]
+  }
+}

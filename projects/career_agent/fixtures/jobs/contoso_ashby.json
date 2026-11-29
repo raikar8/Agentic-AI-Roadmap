@@ -1,0 +1,18 @@
+{
+ "ats": "ashby",
+ "board": "contoso-mobility",
+ "note": "FICTIONAL company",
+ "payload": {
+  "jobs": [
+   {
+    "id": "z9",
+    "title": "In-Car Voice Assistant Engineer",
+    "location": "Pune",
+    "isRemote": false,
+    "jobUrl": "https://example.org/contoso/z9",
+    "publishedAt": "2026-11-25",
+    "descriptionHtml": "&lt;p&gt;On-device voice assistant for vehicles: wake word, AEC, beamforming, streaming ASR, small LLMs with function calling, latency budgets. C++ and Python. Embedded DSP.&lt;/p&gt;"
+   }
+  ]
+ }
+}

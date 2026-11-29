@@ -1,0 +1,14 @@
+progress.json
+progress.tmp
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+build/
+data/
+notebooks/out/
+runs/
+.cache/
+.env
+.env.*
+.claude/settings.local.json

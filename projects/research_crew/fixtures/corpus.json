@@ -1,0 +1,194 @@
+{
+ "note": "FICTIONAL toy corpus for offline testing; titles and venues are invented.",
+ "papers": [
+  {
+   "id": "toy.0001",
+   "title": "Decision-Directed Wiener Gains Revisited: A Simple Strong Baseline",
+   "year": 2026,
+   "venue": "Toy Workshop SE",
+   "abstract": "Wiener gain with decision-directed a-priori SNR smoothing for single-channel noise reduction; strong SNR improvements over spectral subtraction on voiced speech in white noise.",
+   "cites": [
+    "toy.0002",
+    "toy.0003"
+   ],
+   "code_url": "fixtures/official_code/enhance.py"
+  },
+  {
+   "id": "toy.0002",
+   "title": "Power Spectral Subtraction with Spectral Floors",
+   "year": 2019,
+   "venue": "Toy Journal of Audio",
+   "abstract": "Classical power spectral subtraction for speech enhancement; spectral floors reduce musical noise at low SNR.",
+   "cites": [],
+   "code_url": null
+  },
+  {
+   "id": "toy.0003",
+   "title": "A Priori SNR Estimation for Speech Enhancement",
+   "year": 2018,
+   "venue": "Toy Signal Letters",
+   "abstract": "Decision-directed and maximum-likelihood estimators of the a priori SNR for Wiener and MMSE spectral gains.",
+   "cites": [
+    "toy.0002"
+   ],
+   "code_url": null
+  },
+  {
+   "id": "toy.0004",
+   "title": "Complex Ratio Masks for Monaural Speech Enhancement",
+   "year": 2021,
+   "venue": "Toy Interspeech",
+   "abstract": "A deep network estimates complex ratio masks on the STFT, enhancing magnitude and phase of noisy speech.",
+   "cites": [
+    "toy.0003"
+   ],
+   "code_url": "https://example.org/toy/crm"
+  },
+  {
+   "id": "toy.0005",
+   "title": "Deep Complex U-Nets for Speech Enhancement in the Car",
+   "year": 2023,
+   "venue": "Toy ICASSP",
+   "abstract": "Complex-valued U-Net speech enhancement for in-car voice assistants with road and HVAC noise.",
+   "cites": [
+    "toy.0004"
+   ],
+   "code_url": "https://example.org/toy/dcunet-car"
+  },
+  {
+   "id": "toy.0006",
+   "title": "Mixture-of-Experts Gating for Low-Complexity Speech Enhancement",
+   "year": 2025,
+   "venue": "Toy Interspeech",
+   "abstract": "Sparse mixture-of-experts layers inside a complex U-Net reduce compute for real-time speech enhancement on embedded devices.",
+   "cites": [
+    "toy.0005",
+    "toy.0004"
+   ],
+   "code_url": null
+  },
+  {
+   "id": "toy.0007",
+   "title": "Diffusion Models for Speech Enhancement at Low SNR",
+   "year": 2024,
+   "venue": "Toy NeurIPS Workshop",
+   "abstract": "Score-based diffusion generative speech enhancement improves quality at very low SNR but needs many sampling steps.",
+   "cites": [
+    "toy.0004"
+   ],
+   "code_url": "https://example.org/toy/diffse"
+  },
+  {
+   "id": "toy.0008",
+   "title": "Fast Few-Step Diffusion Speech Enhancement for Hearing Aids",
+   "year": 2026,
+   "venue": "Toy ICASSP",
+   "abstract": "Distilled diffusion speech enhancement with four sampling steps meeting a 10 ms latency budget on hearing aids.",
+   "cites": [
+    "toy.0007"
+   ],
+   "code_url": null
+  },
+  {
+   "id": "toy.0009",
+   "title": "Acoustic Echo Cancellation with NLMS and Neural Residual Suppression",
+   "year": 2022,
+   "venue": "Toy Journal of Audio",
+   "abstract": "Hybrid acoustic echo cancellation: NLMS adaptive filter followed by a neural residual echo suppressor for hands-free calls in cars.",
+   "cites": [],
+   "code_url": null
+  },
+  {
+   "id": "toy.0010",
+   "title": "Streaming Transformer ASR for Voice Assistants",
+   "year": 2023,
+   "venue": "Toy Interspeech",
+   "abstract": "Chunked streaming transformer speech recognition with low latency for on-device voice assistants.",
+   "cites": [],
+   "code_url": null
+  },
+  {
+   "id": "toy.0011",
+   "title": "Perceptual Metrics Beyond SNR: Predicting Listening Test Results",
+   "year": 2024,
+   "venue": "Toy JASA",
+   "abstract": "Objective quality metrics versus listening tests for enhanced speech; SNR improvement correlates poorly with perceived quality.",
+   "cites": [
+    "toy.0002"
+   ],
+   "code_url": null
+  },
+  {
+   "id": "toy.0012",
+   "title": "Musical Noise in Spectral Gain Methods: Causes and Remedies",
+   "year": 2020,
+   "venue": "Toy Signal Letters",
+   "abstract": "Analysis of musical noise in spectral subtraction and Wiener filtering and how decision-directed smoothing reduces it.",
+   "cites": [
+    "toy.0002",
+    "toy.0003"
+   ],
+   "code_url": null
+  },
+  {
+   "id": "toy.0013",
+   "title": "Noise PSD Tracking with Minimum Statistics in Non-Stationary Noise",
+   "year": 2021,
+   "venue": "Toy TASLP",
+   "abstract": "Noise power spectral density estimation without voice activity detection using minimum statistics, for non-stationary noise.",
+   "cites": [
+    "toy.0003"
+   ],
+   "code_url": null
+  },
+  {
+   "id": "toy.0014",
+   "title": "Job Market Signals for Audio Engineers",
+   "year": 2025,
+   "venue": "Toy Industry Report",
+   "abstract": "Survey of hiring trends for audio and speech engineers; unrelated to enhancement algorithms.",
+   "cites": [],
+   "code_url": null
+  },
+  {
+   "id": "toy.0015",
+   "title": "Real-Time Speech Enhancement on Microcontrollers",
+   "year": 2025,
+   "venue": "Toy Embedded Systems",
+   "abstract": "Quantised recurrent speech enhancement running in real time on microcontrollers with 256 KB RAM.",
+   "cites": [
+    "toy.0004"
+   ],
+   "code_url": null
+  },
+  {
+   "id": "toy.0016",
+   "title": "Complex Spectral Mapping with Convolutional Recurrent Networks",
+   "year": 2020,
+   "venue": "Toy Interspeech",
+   "abstract": "Complex spectral mapping network predicting real and imaginary STFT components for speech enhancement.",
+   "cites": [
+    "toy.0003"
+   ],
+   "code_url": "https://example.org/toy/csm"
+  }
+ ],
+ "relevance": {
+  "complex-spectrum speech enhancement": [
+   "toy.0004",
+   "toy.0005",
+   "toy.0006",
+   "toy.0016"
+  ],
+  "wiener gain a priori snr estimation": [
+   "toy.0001",
+   "toy.0003",
+   "toy.0012"
+  ],
+  "low-latency speech enhancement for hearing devices and embedded": [
+   "toy.0008",
+   "toy.0015",
+   "toy.0006"
+  ]
+ }
+}
