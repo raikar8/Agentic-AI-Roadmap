@@ -53,7 +53,7 @@ def agent_loop_tokens(steps: int, system: int, tools: int, task: int, per_step_o
     calls where each call adds `per_step_out` output tokens and `per_step_obs` tool-result tokens.
 
     With prompt caching the previously-seen prefix is read from cache instead of billed as fresh input."""
-    fresh = cached = out = 0
+    fresh = cached = out = prev = 0
     hist = system + tools + task
     for i in range(steps):
         if cached_prefix and i > 0:

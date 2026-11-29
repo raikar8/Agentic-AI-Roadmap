@@ -1,14 +1,13 @@
 """Unit tests for the from-scratch framework (all offline)."""
 import json
 
-import numpy as np
 import pytest
 
-from agentlab import Agent, Budget, ScriptedLLM, ToolRegistry, reply, tool
+from agentlab import Agent, Budget, ScriptedLLM, reply, tool
 from agentlab import cost, evals, guards, memory, planning, retrieval, voice, workflows
 from agentlab.llm import CassetteLLM, last_user_text
 from agentlab.mcp_min import InProcessClient, MiniServer, _demo_registry
-from agentlab.tools import schema_from_function, validate
+from agentlab.tools import validate
 
 
 @tool
@@ -255,7 +254,7 @@ def test_ollama_backend_sends_compatible_params(monkeypatch):
 
     from agentlab import Agent, tool
     from agentlab.cost import usage_cost
-    from agentlab.llm import OllamaLLM, online_llm
+    from agentlab.llm import OllamaLLM
 
     sent = []
 

@@ -31,26 +31,6 @@ class IdempotentSender:
         return self.receipts[key]
 
 
-
-def backoff_delays(n, base=0.5, cap=8.0, jitter=None):
-    out = []
-    for i in range(1, n + 1):
-        d = min(cap, base * 2 ** (i - 1))
-        out.append(d * jitter() if jitter else d)
-    return out
-
-
-def call_with_retries(fn, *, retries=3, transient=(TimeoutError, ConnectionError), sleep=lambda s: None, **delay_kw):
-    delays = backoff_delays(retries, **delay_kw)
-    for attempt in range(retries + 1):
-        try:
-            return fn()
-        except transient:
-            if attempt == retries:
-                raise
-            sleep(delays[attempt])
-
-
 def backoff_delays(n, base=0.5, cap=8.0, jitter=None):
     out = []
     for i in range(1, n + 1):

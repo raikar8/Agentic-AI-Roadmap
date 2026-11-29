@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 
 from agentlab import Agent, ScriptedLLM, reply, tool
-from agentlab.llm import LLM, last_user_text
+from agentlab.llm import LLM
 from agentlab.workflows import parse_json
 
 from .schemas import Paper

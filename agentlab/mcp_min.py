@@ -18,7 +18,6 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-from typing import Any
 
 from .tools import ToolRegistry, format_output, validate
 
