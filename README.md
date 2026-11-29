@@ -32,6 +32,20 @@ deck, a mock interview, an error log and a papers tracker.
     links);
   - *System-design bank*.
 
+## What's new in v2 (branch `v2`)
+
+v2 keeps the curriculum and changes **how the project is engineered**:
+
+* `CLAUDE.md` with the project rules, plus a spec and decision log;
+* CI on Windows and Linux;
+* content quality rules enforced by tests;
+* a weekly link check;
+* Claude Code skills, a subagent and a hook;
+* an **Insights** page that turns your progress into next actions.
+
+Why each change was made is in [docs/RETROSPECTIVE.md](docs/RETROSPECTIVE.md), and the full list is in
+[CHANGELOG.md](CHANGELOG.md). To compare with v1, run `git diff main..v2 --stat`.
+
 ## Setup on Windows (PowerShell)
 
 Install **Python 3.11+** from python.org (tick *Add python.exe to PATH*), **Git for Windows** and **VS Code**. Then:
@@ -50,6 +64,7 @@ Set your start date on **Settings**, then follow **Today**.
 ### Tests
 
 ```powershell
+.\scripts\check.ps1                                # everything CI runs: lint, tests, solutions, offline capstones
 python -m pytest -q tests                          # app pages, content, agentlab, projects
 $env:AGENTLAB_TARGET = "solutions"; python -m pytest -q tests\exercises   # reference solutions
 Remove-Item Env:AGENTLAB_TARGET;     python -m pytest -q tests\exercises\test_w02_agent_loop.py   # your code
